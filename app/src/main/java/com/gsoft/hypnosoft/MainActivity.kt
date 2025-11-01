@@ -60,7 +60,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MaterialTheme {
-                var phases by remember { mutableStateOf<List<Phase>>(listOf(Phase(1,4),Phase(3,3),Phase(5,2),Phase(10,null))) }
+                var phases by remember { mutableStateOf<List<Phase>>(listOf(
+                    Phase(1,200),
+                    Phase(2,200),
+                    Phase(3,180),
+                    Phase(4,180),
+                    Phase(5,200),
+                    Phase(10,null, useFlash = false)
+                )) }
 
                 HypnosisEditorScreen(
                     phases = phases,
@@ -123,7 +130,7 @@ class MainActivity : ComponentActivity() {
             cameraId?.let {
                 try {
                     cameraManager.setTorchMode(it, true)
-                    Thread.sleep(500) // Flash 50% más corto
+                    Thread.sleep(200) // Flash 50% más corto
                     cameraManager.setTorchMode(it, false)
                 } catch (e: CameraAccessException) {
                     e.printStackTrace()
